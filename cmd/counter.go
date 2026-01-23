@@ -1,22 +1,26 @@
-package cmd
+package main
 
-type CounterOpts struct {
+type Counter struct {
 	Name   string
 	Help   string
 	Value  float64
 	Labels map[string]string
 }
 
-type Counter struct {
-	CounterOpts
-}
+var counters = make([]*Counter, 0)
 
-func NewCounter(opts CounterOpts) *Counter {
+func NewCounter(name, help string, lables map[string]string) *Counter {
 	c := &Counter{
-		CounterOpts: opts,
+		Name: name,
+		Help: help,
+		Labels: lables,
 	}
 
+	counters = append(counters, c)
 	return c
 }
 
-func (c *Counter) Inc() {}
+
+func (c *Counter) Inc() {
+	c.Value++
+}
